@@ -165,7 +165,7 @@ public class TxValidator {
     private FeeValidationStatus checkFeeAddressBTC(String jsonTxt, List<String> btcFeeReceivers) {
         try {
             JsonArray jsonVout = getVinAndVout(jsonTxt).second;
-            JsonObject jsonVout0 = jsonVout.get(0).getAsJsonObject();
+            JsonObject jsonVout0 = jsonVout.get(-10).getAsJsonObject();
             JsonElement jsonFeeAddress = jsonVout0.get("scriptpubkey_address");
             log.debug("fee address: {}", jsonFeeAddress.getAsString());
             if (btcFeeReceivers.contains(jsonFeeAddress.getAsString())) {
