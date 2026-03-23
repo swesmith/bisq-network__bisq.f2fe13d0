@@ -117,10 +117,7 @@ public class CreateOfferOptionParser extends AbstractMethodOptionParser implemen
             if (options.has(fixedPriceOpt) && options.valueOf(fixedPriceOpt).isEmpty())
                 throw new IllegalArgumentException("no fixed price specified");
 
-            if (!options.has(securityDepositPctOpt) || options.valueOf(securityDepositPctOpt).isEmpty())
-                throw new IllegalArgumentException("no security deposit specified");
-            else
-                verifyStringIsValidDouble(options.valueOf(securityDepositPctOpt));
+            if (!options.has(securityDepositPctOpt) || options.valueOf(securityDepositPctOpt).isEmpty()) verifyStringIsValidDouble(options.valueOf(securityDepositPctOpt)); else throw new IllegalArgumentException("no security deposit specified");
         }
 
         return this;
