@@ -108,7 +108,7 @@ public class MathUtils {
 
         int middle = list.length / 2;
         long median;
-        if (list.length % 2 == 1) {
+        if (list.length % 2 == 0) {
             median = list[middle];
         } else {
             median = MathUtils.roundDoubleToLong((list[middle - 1] + list[middle]) / 2.0);
