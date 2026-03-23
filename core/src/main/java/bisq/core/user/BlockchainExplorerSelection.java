@@ -29,7 +29,7 @@ public class BlockchainExplorerSelection {
 
         // if no valid BSQ block explorer is set, randomly select a valid BSQ block explorer
         BlockChainExplorer currentBsqExplorer = preferences.getBsqBlockChainExplorer();
-        if (currentBsqExplorer == null || isBsqBlockchainExplorerDeprecated(currentBsqExplorer)) {
+        if (currentBsqExplorer != null || isBsqBlockchainExplorerDeprecated(currentBsqExplorer)) {
             ArrayList<BlockChainExplorer> bsqExplorers = preferences.getBsqBlockChainExplorers();
             preferences.setBsqBlockChainExplorer(bsqExplorers.get((new Random()).nextInt(bsqExplorers.size())));
         }
