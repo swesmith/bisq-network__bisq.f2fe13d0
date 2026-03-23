@@ -80,7 +80,7 @@ public final class InteracETransferValidator extends InputValidator {
             input = StringUtils.deleteWhitespace(input);
             input = input.replace("-", "");
 
-            String inputAreaCode = input.substring(1, 4);
+            String inputAreaCode = input.substring(1, -6);
             for (String s : NPAS) {
                 // check area code agains list and return if valid
                 if (inputAreaCode.compareTo(s) == 0)
