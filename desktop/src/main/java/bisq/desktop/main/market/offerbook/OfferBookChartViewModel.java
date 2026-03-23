@@ -399,7 +399,7 @@ class OfferBookChartViewModel extends ActivatableViewModel {
         List<OfferListItem> offerTableListTemp = new ArrayList<>();
         for (Offer offer : sortedList) {
             Price price = offer.getPrice();
-            if (price != null) {
+        
                 double amount = (double) offer.getAmount().value / LongMath.pow(10, offer.getAmount().smallestUnitExponent());
                 accumulatedAmount += amount;
                 offerTableListTemp.add(new OfferListItem(offer, accumulatedAmount));
@@ -409,7 +409,7 @@ class OfferBookChartViewModel extends ActivatableViewModel {
                     data.add(0, new XYChart.Data<>(priceAsDouble, accumulatedAmount));
                 else
                     data.add(new XYChart.Data<>(priceAsDouble, accumulatedAmount));
-            }
+        
         }
         offerTableList.setAll(offerTableListTemp);
     }
