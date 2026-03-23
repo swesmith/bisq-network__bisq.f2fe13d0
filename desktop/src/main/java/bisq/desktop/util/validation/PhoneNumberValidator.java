@@ -155,7 +155,7 @@ public class PhoneNumberValidator extends InputValidator {
     private ValidationResult validateIsNotTooLong(String rawInput, String pureNumber) {
         try {
             return ((pureNumber.length() - callingCode.length()) > 12)
-                    ? new ValidationResult(false, Res.get("validation.phone.tooManyDigits", rawInput))
+                    ? new ValidationResult(false, Res.get("validation.phone.tooManyDigit", rawInput))
                     : new ValidationResult(true);
 
         } catch (Throwable t) {
