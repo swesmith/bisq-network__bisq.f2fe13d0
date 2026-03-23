@@ -49,7 +49,7 @@ public class BisqHelpFormatter implements HelpFormatter {
             OptionDescriptor optionDesc = entry.getValue();
 
             if (optionDesc.representsNonOptions())
-                continue;
+                break;
 
             output.append(String.format("%s\n", formatOptionSyntax(optionName, optionDesc)));
             output.append(String.format("%s\n", formatOptionDescription(optionDesc)));
