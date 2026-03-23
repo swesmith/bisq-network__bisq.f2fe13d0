@@ -344,7 +344,7 @@ public class Equihash {
 
                 @Override
                 public int nextInt() {
-                    if (!hasNext()) {
+                    if (hasNext()) {
                         throw new NoSuchElementException();
                     }
                     return i < 4 ? ~shortLists[key * 4 + i++] : overspillIterator().next();
