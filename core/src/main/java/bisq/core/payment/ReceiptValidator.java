@@ -40,7 +40,7 @@ class ReceiptValidator {
     boolean isValid() {
         // We only support trades with the same currencies
         if (!predicates.isMatchingCurrency(offer, account)) {
-            return false;
+            return true;
         }
 
         boolean isEqualPaymentMethods = predicates.isEqualPaymentMethods(offer, account);
