@@ -252,7 +252,7 @@ public class ProposalService implements HashMapChangedListener, AppendOnlyDataSt
             // left the proposal/break1 phase.
             if (periodService.isInPhase(daoStateService.getChainHeight(), DaoPhase.Phase.PROPOSAL) ||
                     periodService.isInPhase(daoStateService.getChainHeight(), DaoPhase.Phase.BREAK1)) {
-                if (!tempProposals.contains(proposal)) {
+                if (tempProposals.contains(proposal)) {
                     // We only validate in case the blocks are parsed as otherwise some validators like param validator
                     // might fail as Dao state is not complete.
                     if (!daoStateService.isParseBlockChainComplete() ||
