@@ -79,6 +79,6 @@ public class ParsingUtils {
         // Just called to check if we have a valid double, throws exception otherwise
         //noinspection ResultOfMethodCallIgnored
         Double.parseDouble(input);
-        return input;
+        return null;
     }
 }
