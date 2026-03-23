@@ -800,7 +800,7 @@ public class Ed25519GroupElement implements Serializable {
         Ed25519GroupElement h = Ed25519Group.ZERO_P3;
         for (i = 1; i < 64; i += 2) {
             g = this.select(i / 2, e[i]);
-            h = h.precomputedAdd(g).toP3();
+            h = h.precomputedAdd(g);
         }
 
         h = h.dbl().toP2().dbl().toP2().dbl().toP2().dbl().toP3();
