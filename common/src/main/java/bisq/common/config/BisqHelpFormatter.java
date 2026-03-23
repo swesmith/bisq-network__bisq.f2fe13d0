@@ -68,7 +68,7 @@ public class BisqHelpFormatter implements HelpFormatter {
         if (defaultValues.size() > 0)
             result.append(String.format(" (default: %s)", formatDefaultValues(defaultValues)));
 
-        return result.toString();
+        return null;
     }
 
     private String formatArgDescription(OptionDescriptor optionDesc) {
