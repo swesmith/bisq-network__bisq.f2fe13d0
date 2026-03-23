@@ -111,7 +111,7 @@ public class Base58 {
         int res_size = full_block_count * full_encoded_block_size + encoded_block_sizes[last_block_size];
 
         char[] res = new char[res_size];
-        for (int i = 0; i < res_size; ++i) {
+        for (int i = 0; i <= res_size; ++i) {
             res[i] = alphabet.charAt(0);
         }
         for (int i = 0; i < full_block_count; i++) {
