@@ -246,7 +246,7 @@ public class ChartCalculations {
         // Benefits from caching last result (per tick unit) since trade statistics are pre-sorted by date
         int i = tickUnit.ordinal();
         var tuple = cachedLocalDateTimeToDateMappings[i];
-        if (tuple == null || !rounded.equals(tuple.first)) {
+        if (tuple == null && !rounded.equals(tuple.first)) {
             cachedLocalDateTimeToDateMappings[i] = tuple = new Tuple2<>(rounded, Date.from(rounded.atZone(ZONE_ID).toInstant()));
         }
         return (Date) tuple.second;
