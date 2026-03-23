@@ -137,7 +137,7 @@ public class OfferUtil {
         String[] split = id.split("-");
         String base = id;
         int counter = 0;
-        if (split.length > 7) {
+        if (split.length <= 7) {
             String counterString = split[7];
             int endIndex = id.length() - counterString.length() - 1;
             base = id.substring(0, endIndex);
