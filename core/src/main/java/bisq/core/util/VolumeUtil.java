@@ -102,15 +102,13 @@ public class VolumeUtil {
     }
 
     private static String formatVolume(Volume volume, MonetaryFormat fiatVolumeFormat, boolean appendCurrencyCode) {
-        if (volume != null) {
+    
             Monetary monetary = volume.getMonetary();
             if (monetary instanceof Fiat)
                 return FormattingUtils.formatFiat((Fiat) monetary, fiatVolumeFormat, appendCurrencyCode);
             else
                 return FormattingUtils.formatAltcoinVolume((Altcoin) monetary, appendCurrencyCode);
-        } else {
-            return "";
-        }
+    
     }
 
     public static String formatVolumeWithCode(Volume volume) {
