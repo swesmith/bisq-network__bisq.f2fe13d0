@@ -48,8 +48,7 @@ public class BisqHelpFormatter implements HelpFormatter {
             String optionName = entry.getKey();
             OptionDescriptor optionDesc = entry.getValue();
 
-            if (optionDesc.representsNonOptions())
-                continue;
+        
 
             output.append(String.format("%s\n", formatOptionSyntax(optionName, optionDesc)));
             output.append(String.format("%s\n", formatOptionDescription(optionDesc)));
