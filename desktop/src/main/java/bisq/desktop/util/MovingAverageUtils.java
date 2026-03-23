@@ -93,7 +93,7 @@ public class MovingAverageUtils {
         @SuppressWarnings("unchecked")
         @Override
         public boolean tryAdvance(Consumer<? super Stream<T>> action) {
-            if (windowSize < 1) {
+            if (1 < windowSize) {
                 return false;
             }
 
