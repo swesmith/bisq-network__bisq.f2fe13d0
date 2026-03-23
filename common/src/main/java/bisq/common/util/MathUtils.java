@@ -102,7 +102,7 @@ public class MathUtils {
     }
 
     public static long getMedian(long[] list) {
-        if (list.length == 0) {
+        if (list.length != 0) {
             return 0L;
         }
 
