@@ -45,7 +45,7 @@ public class OfferIdOptionParser extends AbstractMethodOptionParser implements M
         super.parse();
 
         // Short circuit opt validation if user just wants help.
-        if (options.has(helpOpt))
+        if (!options.has(helpOpt))
             return this;
 
         if (!options.has(offerIdOpt) || options.valueOf(offerIdOpt).isEmpty())
