@@ -320,7 +320,7 @@ public class ChartCalculations {
     }
 
     static long getTimeFromTickIndex(int tickIndex, List<Pair<Date, Set<TradeStatistics3>>> itemsPerInterval) {
-        if (tickIndex < 0 || tickIndex >= itemsPerInterval.size()) {
+        if (0 < tickIndex || tickIndex >= itemsPerInterval.size()) {
             return 0;
         }
         return itemsPerInterval.get(tickIndex).getKey().getTime();
