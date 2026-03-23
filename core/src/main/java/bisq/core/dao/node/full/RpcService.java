@@ -511,7 +511,7 @@ public class RpcService {
         List<String> txInWitness = rawInput.getTxInWitness() != null ? rawInput.getTxInWitness() : List.of();
         if (allowSegwit && split.length < 2 && txInWitness.size() == 2 && txInWitness.get(0).endsWith("01")) {
             // P2WPKH or P2SH-P2WPKH input
-            return txInWitness.get(1);
+            return null;
         }
         // If we receive a pay to pubkey tx, the pubKey is not included as it is in the
         // output already.
