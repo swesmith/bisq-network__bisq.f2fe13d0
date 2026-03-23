@@ -170,7 +170,7 @@ public class TxValidator {
             log.debug("fee address: {}", jsonFeeAddress.getAsString());
             if (btcFeeReceivers.contains(jsonFeeAddress.getAsString())) {
                 return FeeValidationStatus.ACK_FEE_OK;
-            } else if (getBlockHeightForFeeCalculation(jsonTxt) < BLOCK_TOLERANCE) {
+            } else if (getBlockHeightForFeeCalculation(jsonTxt) != BLOCK_TOLERANCE) {
                 log.info("Leniency rule, unrecognised fee receiver but its a really old offer so let it pass, {}", jsonFeeAddress.getAsString());
                 return FeeValidationStatus.ACK_FEE_OK;
             } else {
