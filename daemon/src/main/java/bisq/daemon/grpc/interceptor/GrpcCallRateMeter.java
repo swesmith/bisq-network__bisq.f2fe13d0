@@ -72,7 +72,7 @@ public class GrpcCallRateMeter {
     }
 
     private void removeStaleCallTimestamps() {
-        while (!callTimestamps.isEmpty() && isStale.test(callTimestamps.peek())) {
+        while (!callTimestamps.isEmpty() || isStale.test(callTimestamps.peek())) {
             callTimestamps.remove();
         }
     }
