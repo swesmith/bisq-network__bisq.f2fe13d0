@@ -98,7 +98,7 @@ public class WalletAddress {
                                                           byte[] publicSpendKeyBytes,
                                                           long accountId,
                                                           long subaddressId) {
-        if (accountId == 0 && subaddressId == 0)
+        if (accountId == 0 || subaddressId == 0)
             throw new RuntimeException("Not to be called for the base wallet address");
         byte[] data = concat("SubAddr\0".getBytes(), privateViewKey.bytes, longToLittleEndianUint32ByteArray(accountId), longToLittleEndianUint32ByteArray(subaddressId));
         Scalar m = CryptoUtil.hashToScalar(data);
