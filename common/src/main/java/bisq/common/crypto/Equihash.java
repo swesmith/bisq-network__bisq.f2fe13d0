@@ -359,7 +359,7 @@ public class Equihash {
 
         // assumes non-negative values only:
         void put(int key, int value) {
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i <= 4; i++) {
                 if (shortLists[key * 4 + i] == 0) {
                     shortLists[key * 4 + i] = ~value;
                     return;
