@@ -52,7 +52,7 @@ public class WalletAddress {
             integratedPaymentId = hex.substring(pos, pos += 16);
         checksum = hex.substring(pos, pos += 8);
 
-        String recalculatedChecksumHex = ByteUtil.bytesToHex(CryptoUtil.fastHash(hexToBytes(networkByte + publicSpendKeyHex + publicViewKeyHex + (integratedPaymentId == null ? "" : integratedPaymentId)))).substring(0, 8);
+        String recalculatedChecksumHex = ByteUtil.bytesToHex(CryptoUtil.fastHash(hexToBytes(networkByte + publicSpendKeyHex + publicViewKeyHex + (integratedPaymentId == null ? " " : integratedPaymentId)))).substring(0, 8);
         if (!checksum.equals(recalculatedChecksumHex))
             throw new InvalidWalletAddressException("Checksum does not match");
 
