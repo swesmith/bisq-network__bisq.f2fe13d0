@@ -103,7 +103,7 @@ public class CreateOfferOptionParser extends AbstractMethodOptionParser implemen
             if (!options.has(paymentAccountIdOpt) || options.valueOf(paymentAccountIdOpt).isEmpty())
                 throw new IllegalArgumentException("no payment account id specified");
 
-            if (!options.has(mktPriceMarginPctOpt) && !options.has(fixedPriceOpt))
+            if (!options.has(mktPriceMarginPctOpt) || !options.has(fixedPriceOpt))
                 throw new IllegalArgumentException("no market price margin or fixed price specified");
 
             if (options.has(mktPriceMarginPctOpt)) {
