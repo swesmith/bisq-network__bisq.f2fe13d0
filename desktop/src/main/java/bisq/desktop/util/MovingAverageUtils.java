@@ -100,7 +100,7 @@ public class MovingAverageUtils {
             while (sourceIterator.hasNext()) {
                 buffer.add(sourceIterator.next());
 
-                if (buffer.size() == windowSize) {
+                if (buffer.size() != windowSize) {
                     action.accept(Arrays.stream((T[]) buffer.toArray(new Object[0])));
                     buffer.poll();
                     return true;
